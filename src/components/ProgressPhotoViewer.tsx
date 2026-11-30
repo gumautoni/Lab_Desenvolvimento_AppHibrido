@@ -10,7 +10,7 @@ import {
   View,
   type ImageSourcePropType,
 } from "react-native";
-import { SafeAreaView } from "react-native-safe-area-context";
+import { SafeAreaProvider, SafeAreaView } from "react-native-safe-area-context";
 
 interface Props {
   source: ImageSourcePropType;
@@ -55,49 +55,51 @@ export default function ProgressPhotoViewer({
     >
       <StatusBar barStyle="light-content" />
 
-      <SafeAreaView
-        style={styles.safeArea}
-        edges={["top", "bottom"]}
-        accessibilityViewIsModal
-        onAccessibilityEscape={onClose}
-      >
-        <View style={styles.header}>
-          <Text accessibilityRole="header" style={styles.title}>
-            Foto de progresso
-          </Text>
+      <SafeAreaProvider style={styles.safeArea}>
+        <SafeAreaView
+          style={styles.safeArea}
+          edges={["top", "bottom"]}
+          accessibilityViewIsModal
+          onAccessibilityEscape={onClose}
+        >
+          <View style={styles.header}>
+            <Text accessibilityRole="header" style={styles.title}>
+              Foto de progresso
+            </Text>
 
-          <Pressable
-            accessibilityRole="button"
-            accessibilityLabel="Fechar foto ampliada"
-            onPress={onClose}
-            hitSlop={12}
-            style={({ pressed }) => [
-              styles.closeButton,
-              pressed && styles.pressed,
-            ]}
-          >
-            <X size={22} color="#FFFFFF" strokeWidth={2} />
-          </Pressable>
-        </View>
+            <Pressable
+              accessibilityRole="button"
+              accessibilityLabel="Fechar foto ampliada"
+              onPress={onClose}
+              hitSlop={12}
+              style={({ pressed }) => [
+                styles.closeButton,
+                pressed && styles.pressed,
+              ]}
+            >
+              <X size={22} color="#FFFFFF" strokeWidth={2} />
+            </Pressable>
+          </View>
 
-        <View style={styles.imageContainer}>
-          <Animated.Image
-            source={source}
-            resizeMode="contain"
-            accessible
-            accessibilityRole="image"
-            accessibilityLabel="Foto de progresso ampliada"
-            accessibilityHint={`Registrada em ${dateLabel}. Registro visual privado.`}
-            style={[styles.image, { transform: [{ scale }] }]}
-          />
-        </View>
+          <View style={styles.imageContainer}>
+            <Animated.Image
+              source={source}
+              resizeMode="contain"
+              accessible
+              accessibilityRole="image"
+              accessibilityLabel="Foto de progresso ampliada"
+              accessibilityHint={`Registrada em ${dateLabel}. Registro visual privado.`}
+              style={[styles.image, { transform: [{ scale }] }]}
+            />
+          </View>
 
-        <View style={styles.footer}>
-          <Text style={styles.date}>{dateLabel}</Text>
+          <View style={styles.footer}>
+            <Text style={styles.date}>{dateLabel}</Text>
 
-          <Text style={styles.privacy}>Registro visual privado</Text>
-        </View>
-      </SafeAreaView>
+            <Text style={styles.privacy}>Registro visual privado</Text>
+          </View>
+        </SafeAreaView>
+      </SafeAreaProvider>
     </Modal>
   );
 }

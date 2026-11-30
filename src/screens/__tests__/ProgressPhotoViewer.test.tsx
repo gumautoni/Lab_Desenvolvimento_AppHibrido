@@ -6,6 +6,7 @@ import {
 } from "@testing-library/react-native";
 import type { ContextType } from "react";
 import { Animated } from "react-native";
+import mockSafeAreaContext from "react-native-safe-area-context/jest/mock";
 
 import { AuthContext } from "../../context/AuthContext";
 import {
@@ -17,6 +18,8 @@ import {
 } from "../../services/progress";
 import ProgressPhotoViewer from "../../components/ProgressPhotoViewer";
 import ProgressScreen from "../ProgressScreen";
+
+jest.mock("react-native-safe-area-context", () => mockSafeAreaContext);
 
 jest.mock("../../config/environment", () => ({
   environment: {
