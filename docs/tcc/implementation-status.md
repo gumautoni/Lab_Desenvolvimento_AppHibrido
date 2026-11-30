@@ -1,7 +1,10 @@
 # FitMap — Situação da implementação para o TCC
 
 **Referência desta revisão:** `main` em `9f27e5c` (23/11/2026), após o PR #93 de documentação do QA.
+
 **Objetivo:** diferenciar código implementado, validação automatizada e validação prática pendente.
+
+**Atualização complementar:** a base de código referenciada nesta atualização é `d04d832` (26/11/2026). A homologação dos principais fluxos no iPhone via Expo Go ocorreu na mesma data, mas o SHA exato utilizado não foi registrado. Essa atividade não constitui nova execução da regressão automatizada.
 
 ## Comportamentos presentes na branch principal
 
@@ -46,16 +49,21 @@ As 20 suítes incluíam testes do componente legado `CustomButton`, removido pos
 - CI: **32 de 32 verificações obrigatórias aprovadas**, quatro em cada um dos oito PRs da stack.
 
 O PR #93 (`9f27e5c`) documentou a regressão executada em `881bde7`.
-Os 133 cenários físicos anteriores permanecem como evidência histórica. A homologação física
-complementar ficou pendente, inclusive a cobertura equivalente para Android, TalkBack e
-builds nativas. O [relatório de QA](../qa-final-postintegration-2026-11-23.md) detalha
-os resultados e as demais limitações. Para a banca, os prints e o vídeo devem identificar
-a versão e os percursos efetivamente demonstrados.
+As 133 verificações físicas anteriores permanecem como evidência histórica.
+Em 26/11/2026, foi realizada uma homologação complementar dos principais fluxos
+no iPhone via Expo Go, incluindo autenticação, academias, treinos e progresso.
+Essa demonstração não recebeu nova contagem formal de testes e não deve ser
+somada às 133 verificações históricas.
+
+A homologação equivalente em Android, TalkBack e builds nativas continua
+pendente. O [relatório de QA](../qa-final-postintegration-2026-11-23.md)
+registra especificamente o checkpoint automatizado de 23/11/2026.
+Os prints e o vídeo da banca devem representar a versão efetivamente demonstrada.
 
 ## Pendências antes de encerrar o TCC
 
-1. Confirmar funcionamento integrado no celular: cadastro, login, mapa, favoritos,
-   avaliações, treinos, execução, histórico, metas, métricas e fotos privadas.
+1. Revalidar a versão consolidada `d04d832` no computador de casa e no iPhone,
+   priorizando os percursos selecionados para o vídeo da banca.
 2. Conferir configurações de desenvolvimento: acesso do celular ao backend,
    PostgreSQL e mídia S3 mock, sem expor credenciais no aplicativo.
 3. Revisar UI e UX tela a tela, preservando funcionalidade testada; priorizar

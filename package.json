@@ -1,7 +1,7 @@
 {
   "name": "fitmap",
   "version": "1.0.0",
-  "description": "Aplicativo para localizar academias próximas, comparar opções e registrar exercícios concluídos.",
+  "description": "Aplicativo móvel para descoberta de academias, planejamento e execução de treinos e acompanhamento do progresso físico.",
   "main": "node_modules/expo/AppEntry.js",
   "private": true,
   "packageManager": "npm@10.9.9",

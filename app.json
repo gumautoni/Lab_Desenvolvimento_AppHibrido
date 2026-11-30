@@ -2,7 +2,7 @@
   "expo": {
     "name": "FitMap",
     "slug": "fitmap",
-    "description": "Aplicativo para localizar academias próximas, comparar opções e registrar exercícios concluídos.",
+    "description": "Aplicativo móvel para descoberta de academias, planejamento e execução de treinos e acompanhamento do progresso físico.",
     "version": "1.0.0",
     "orientation": "portrait",
     "userInterfaceStyle": "automatic",
