@@ -162,13 +162,15 @@ npm run ios
 
 ## TypeScript
 
-TypeScript é a linguagem padrão para novos códigos de produção do aplicativo mobile.
+TypeScript é a linguagem utilizada no código-fonte da aplicação mobile,
+localizado em `src/`, com modo estrito habilitado.
 
-O FitMap já possuía partes desenvolvidas em JavaScript. Por isso, a migração para TypeScript está sendo realizada gradualmente, sem reconstruir todo o aplicativo do zero.
+A aplicação utilizou JavaScript em etapas anteriores do desenvolvimento.
+A migração do código-fonte em `src/` para TypeScript foi concluída na
+versão consolidada do projeto.
 
-Arquivos JavaScript existentes podem continuar funcionando normalmente até que sejam modificados ou passem a fazer parte de uma implementação ativa.
-
-O modo estrito do TypeScript permanece habilitado.
+Arquivos de configuração e ferramentas podem continuar utilizando JavaScript,
+sem representar componentes legados da aplicação em `src/`.
 
 Para verificar os tipos do projeto:
 
@@ -211,9 +213,9 @@ Para aplicar automaticamente a formatação:
 npm run format
 ```
 
-Os arquivos JavaScript antigos não são reformados em massa durante a migração.
-
-Eles serão migrados e formatados gradualmente conforme forem modificados, evitando alterações desnecessárias em grande parte do código legado.
+A migração do código-fonte da aplicação em `src/` está concluída.
+Arquivos de configuração e ferramentas são mantidos conforme sua finalidade,
+sem modificações desnecessárias apenas para alterar a linguagem utilizada.
 
 ## Validação local
 

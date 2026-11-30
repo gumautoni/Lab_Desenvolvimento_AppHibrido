@@ -1,15 +1,21 @@
 
 <div align="center">
 
-<img src="assets/images/logo-fitmap.png" alt="FitMap logo" width="320" />
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/images/brand/fitmap-logo-full-dark.png" />
+  <source media="(prefers-color-scheme: light)" srcset="assets/images/brand/fitmap-logo-full-light.png" />
+  <img src="assets/images/brand/fitmap-logo-full-light.png" alt="FitMap visual identity" width="440" />
+</picture>
 
 # FitMap
 
-**Mobile fitness platform for gym discovery and progressive workout tracking.**
+**Gym discovery, workout planning, training history and fitness progress in one mobile application.**
 
 React Native + Expo mobile application backed by Python, FastAPI, PostgreSQL, secure authentication, private media storage, automated testing and containerized delivery foundations.
 
 </div>
+
+**Navigate:** [Features](#current-capabilities) | [Architecture](#architecture) | [REST API](#rest-api) | [Technology](#technology-stack) | [Setup](#local-development-setup) | [Quality](#testing-and-quality-checks) | [Project status](#current-project-status)
 
 ## Overview
 
@@ -19,13 +25,12 @@ Originally developed as an academic mobile prototype, FitMap has evolved into a 
 
 The current implementation includes:
 
-- backend-managed authentication and user profiles;
-- gym discovery and detailed gym information;
-- persistent favorite gyms;
-- workout planning and exercise configuration;
-- workout-session execution and historical records;
-- training statistics and exercise performance;
-- private progress-photo storage and retrieval.
+- backend-managed authentication, secure sessions and user profiles;
+- gym discovery with Geoapify and TomTom, details, favorites and reviews;
+- workout planning, exercise catalog and configurable training sessions;
+- workout execution, history, calendar and performance statistics;
+- body measurements, fitness goals and BMI tracking;
+- private progress-photo storage and authenticated retrieval.
 
 FitMap follows an incremental development strategy that separates implemented functionality from planned product capabilities.
 
@@ -98,7 +103,7 @@ The backend derives profile ownership from the authenticated identity rather tha
 
 Fitness-related preferences are intentionally limited to fields supported by the current implementation.
 
-Body-metric records, weight history and measurable fitness goals have backend and mobile components; device-level validation remains pending for the TCC presentation.
+Body measurements, fitness goals and related mobile flows were included in the complementary iPhone demonstration on November 26, 2026, using Expo Go. This does not establish Android or native-build validation.
 
 Profile-image storage is not currently available. The application uses account initials as the user avatar.
 
@@ -229,13 +234,15 @@ FitMap includes a backend-integrated Progress module.
 
 The current implementation provides:
 
-- basic training statistics;
-- exercise-performance history;
-- private progress photos;
-- persistent progress-photo metadata;
-- authenticated access to progress information.
+- training statistics and exercise-performance history;
+- training history and activity calendar;
+- persistent body measurements and measurement history;
+- measurable fitness goals and progress indicators;
+- BMI calculation based on registered height and weight;
+- private progress photos and persistent photo metadata;
+- authenticated access to personal progress information.
 
-Progress information is derived from completed training data whenever applicable.
+Training statistics are derived from completed workout sessions. BMI and body measurements are presented as tracking tools, not medical assessments.
 
 #### Training statistics
 
@@ -332,9 +339,9 @@ The architecture prioritizes:
 
 The mobile application uses React Native and Expo.
 
-New production mobile code primarily uses TypeScript.
+The application source code under `src/` is consolidated in TypeScript, with strict type checking enabled.
 
-Legacy JavaScript code is migrated incrementally.
+Migration from JavaScript was completed in the application source during development. Some tooling and configuration files may still use JavaScript.
 
 The mobile architecture includes:
 
@@ -643,7 +650,7 @@ fitmap-mobile/
 │   └── utils/
 │
 ├── .env.example
-├── App.js
+├── App.tsx
 ├── app.json
 ├── CONTRIBUTING.md
 ├── package.json
@@ -1068,6 +1075,16 @@ production deployment readiness.
 See the [post-integration QA report](docs/qa-final-postintegration-2026-11-23.md)
 for evidence, scope and remaining limitations.
 
+### Complementary physical demonstration — November 26, 2026
+
+The main application flows were demonstrated on an iPhone using Expo Go, including authentication, gym discovery, favorites, reviews, workouts, history, body measurements, fitness goals and private progress photos.
+
+This demonstration was performed after the November 23 automated QA checkpoint. It did not receive a new formal test count and must not be added to the 133 previously documented physical checks.
+
+The code baseline referenced in this documentation is `d04d832` (November 26, 2026). The exact commit used during the November 26 iPhone demonstration was not recorded, so that session must not be presented as validation of this specific SHA. Android, native builds and production deployment remain outside the completed validation scope.
+
+See the [TCC implementation status](docs/tcc/implementation-status.md) for the distinction between historical test evidence and the complementary demonstration.
+
 ## Continuous Integration
 
 Pull Requests targeting `main` are validated through GitHub Actions.
@@ -1337,17 +1354,16 @@ The current `main` branch includes:
 **Mobile**
 
 - React Native and Expo;
-- incremental TypeScript modernization;
+- consolidated TypeScript application source;
 - centralized API communication;
 - authentication context and token refresh;
 - user profile management;
-- gym map and discovery;
-- gym details;
-- persistent favorite gyms integration;
-- workout planning and execution;
-- completed workout history;
-- training statistics;
-- exercise performance views;
+- gym map, discovery and details;
+- persistent favorites, gym ratings and reviews;
+- exercise catalog, workout planning and execution;
+- completed workout history and activity calendar;
+- training statistics and exercise-performance views;
+- body measurements, fitness goals and BMI tracking;
 - private progress-photo collection.
 
 **Backend**
@@ -1396,11 +1412,11 @@ Future product development includes:
 
 Planned functionality must remain separate from implemented capabilities.
 
-## Screenshots
+## Application demonstration
 
-Application screenshots are tracked through [Issue #2](https://github.com/gumautoni/fitmap-mobile/issues/2).
+The main application flows were demonstrated on an iPhone using Expo Go on November 26, 2026. Screenshots were captured for the academic presentation, accompanied by a planned prerecorded demonstration video.
 
-Screenshots will be included when the relevant interfaces are sufficiently stable.
+Public repository screenshots remain tracked through [Issue #2](https://github.com/gumautoni/fitmap-mobile/issues/2). They are not a prerequisite for the written academic report.
 
 ## Contributing
 
